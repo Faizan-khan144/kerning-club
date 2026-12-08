@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Kerning Club">
+  <rect width="32" height="32" rx="6" fill="#14110E" />
+  <rect x="8.6" y="6.5" width="3.4" height="18" fill="#F4F0E6" />
+  <path d="M12 15.9 L20.4 6.9 L23.9 6.9 L15.2 15.9 Z" fill="#F4F0E6" />
+  <path d="M15.2 15.9 L23.9 24.9 L20.4 24.9 L12 15.9 Z" fill="#F4F0E6" />
+  <rect x="8.6" y="26.2" width="14.6" height="1.8" fill="#D93A21" />
+</svg>
