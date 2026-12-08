@@ -1,0 +1,336 @@
+/* ------------------------------------------------------------------ *
+ * Kerning Club — the result sheet
+ * ------------------------------------------------------------------ */
+
+.result {
+  position: relative;
+  min-height: 100dvh;
+  background: var(--bg);
+}
+
+.result::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(680px 420px at 78% -6%, rgba(255, 106, 61, 0.14), transparent 68%),
+    radial-gradient(620px 400px at 8% 0%, rgba(255, 154, 92, 0.05), transparent 70%);
+}
+
+.result__bar {
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid var(--line);
+  background: rgba(8, 7, 6, 0.6);
+  backdrop-filter: blur(12px);
+}
+
+.result__bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  height: 64px;
+}
+
+.result__brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.result__bar-issue {
+  font-size: 0.5625rem;
+  letter-spacing: 0.12em;
+  color: var(--text-2);
+}
+
+.result__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  transition: color var(--fast) var(--ease);
+}
+
+.result__close:hover {
+  color: var(--accent);
+}
+
+.result__main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding-block: clamp(28px, 5vw, 64px) 52px;
+}
+
+/* Certificate panel ------------------------------------------------- */
+
+.cert {
+  position: relative;
+  width: min(100%, 860px);
+  padding: clamp(24px, 3.6vw, 46px);
+  background:
+    radial-gradient(520px 260px at 82% 0%, rgba(255, 106, 61, 0.1), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
+  overflow: hidden;
+  animation: rise 640ms var(--ease-out) both;
+}
+
+.cert::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: calc(var(--radius-lg) - 8px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.cert__top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cert__set {
+  font-size: 0.5625rem;
+  letter-spacing: 0.14em;
+}
+
+.cert__hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 52px);
+  padding-block: clamp(26px, 4vw, 44px);
+}
+
+.cert__copy {
+  min-width: 0;
+}
+
+.cert__grade {
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  line-height: 0.94;
+}
+
+.cert__note {
+  max-width: 42ch;
+  margin-top: 12px;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.cert__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cert__meta b {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Score ring -------------------------------------------------------- */
+
+.score-ring {
+  position: relative;
+  width: clamp(180px, 24vw, 240px);
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+}
+
+.score-ring__svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.score-ring__track {
+  stroke: rgba(243, 239, 231, 0.1);
+}
+
+.score-ring__value {
+  stroke: var(--accent);
+  filter: drop-shadow(0 0 10px rgba(255, 106, 61, 0.45));
+  transition: stroke-dashoffset 80ms linear;
+}
+
+.score-ring__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.score-ring__num {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6.4vw, 4.5rem);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.score-ring__of {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Round bars -------------------------------------------------------- */
+
+.cert__rounds {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  padding-block: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.rscore {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.rscore .label {
+  font-size: 0.5rem;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rscore b {
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.rscore__bar {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(243, 239, 231, 0.1);
+  overflow: hidden;
+}
+
+.rscore__bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  animation: barGrow 900ms 180ms var(--ease-out) both;
+}
+
+@keyframes barGrow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Actions ----------------------------------------------------------- */
+
+.cert__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.cert__actions .btn--quiet {
+  margin-left: auto;
+}
+
+.cert__actions .btn--quiet + .btn--quiet {
+  margin-left: 0;
+}
+
+.result__note {
+  font-size: 0.5625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (max-width: 720px) {
+  .result__bar-issue {
+    display: none;
+  }
+
+  .cert__hero {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 24px;
+  }
+
+  .cert__note {
+    margin-inline: auto;
+  }
+
+  .cert__meta {
+    justify-content: center;
+  }
+
+  .cert__rounds {
+    gap: 8px;
+  }
+
+  .rscore b {
+    font-size: 1.125rem;
+  }
+
+  .cert__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cert__actions .btn {
+    width: 100%;
+  }
+
+  .cert__actions .btn--quiet {
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,52 @@
+/* ------------------------------------------------------------------ *
+ * Kerning Club — design tokens
+ * Near-black studio, warm type, one vermilion signal.
+ * ------------------------------------------------------------------ */
+
+:root {
+  --bg: #080706;
+  --bg-2: #0b0a09;
+  --surface: #121110;
+  --surface-2: #171513;
+  --surface-3: #1e1b18;
+
+  --text: #f3efe7;
+  --text-2: #b9b2a6;
+  --muted: #7c756a;
+
+  --line: rgba(243, 239, 231, 0.09);
+  --line-strong: rgba(243, 239, 231, 0.2);
+
+  --accent: #ff6a3d;
+  --accent-bright: #ff8259;
+  --accent-ink: #120906;
+  --accent-soft: rgba(255, 106, 61, 0.13);
+  --accent-glow: rgba(255, 106, 61, 0.34);
+  --danger: #ffb4a0;
+
+  /* Display is a tight geometric grotesque; the serif is reserved for
+   * single italic words, the way a magazine sets a pull quote. */
+  --font-display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.1875rem;
+  --step-2: 1.5rem;
+  --step-3: 2rem;
+  --step-4: clamp(2.5rem, 5vw, 3.75rem);
+  --step-5: clamp(3.5rem, 9vw, 7rem);
+
+  --gutter: clamp(20px, 4.2vw, 64px);
+  --page: 1320px;
+  --page-wide: 1560px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --fast: 160ms;
+  --slow: 620ms;
+}
