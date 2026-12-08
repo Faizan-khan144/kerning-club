@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "fonts": "node scripts/fetch-fonts.mjs",
     "shot": "node scripts/shot.mjs",
-    "og": "node scripts/og.mjs"
+    "og": "node scripts/og.mjs",
+    "check": "node scripts/final-check.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
