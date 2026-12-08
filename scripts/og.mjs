@@ -6,12 +6,19 @@ const executablePath =
 
 const base = process.env.BASE_URL ?? 'http://localhost:5173';
 
-const browser = await chromium.launch({ executablePath, headless: true });
-const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+const browser = await chromium.launch({
+  executablePath,
+  headless: true,
+  args: ['--disable-gpu', '--renderer-process-limit=2'],
+  timeout: 45_000,
+});
 
-await page.goto(`${base}/og-card.html`, { waitUntil: 'networkidle' });
-await page.evaluate(() => document.fonts.ready);
-await page.waitForTimeout(400);
+const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+page.setDefaultTimeout(30_000);
+
+await page.goto(`${base}/og-card.html`, { waitUntil: 'load', timeout: 30_000 });
+await page.evaluate(() => document.fonts.ready.then(() => true));
+await page.waitForTimeout(500);
 await page.screenshot({ path: 'public/og.png' });
 await browser.close();
 
