@@ -1,0 +1,14 @@
+﻿name: Feature or set suggestion
+description: Suggest a UX improvement or report a round that feels off
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Suggestion
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it helps
