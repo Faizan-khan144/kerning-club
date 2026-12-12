@@ -1,0 +1,21 @@
+﻿name: Bug report
+description: Report a broken interaction, scoring issue, or visual bug
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: round
+    attributes:
+      label: Round/date (if relevant)
+      placeholder: "e.g. 2026-12-12, Kern round"
+  - type: textarea
+    id: env
+    attributes:
+      label: Browser/device
+      placeholder: "Chrome 145 / Windows 11"
